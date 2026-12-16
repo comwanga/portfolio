@@ -67,18 +67,6 @@ export const fallbackRepoData: Record<string, GitHubRepo> = {
     open_issues_count: 0,
     topics: ["bitcoin-core", "regtest", "psbt", "taproot", "timelocks", "mempool", "rpc"],
   },
-  "comwanga/sentinelmesh": {
-    name: "sentinelmesh",
-    full_name: "comwanga/sentinelmesh",
-    description: "Decentralized crisis coordination and private location mesh via Nostr and Rust.",
-    html_url: "https://github.com/comwanga/sentinelmesh",
-    stargazers_count: 2,
-    forks_count: 0,
-    language: "Rust",
-    updated_at: "2026-08-15T02:01:11Z",
-    open_issues_count: 0,
-    topics: ["nostr", "nip17", "nip29", "rust", "axum", "crisis-coordination"],
-  },
   "comwanga/Privacy-Jenga": {
     name: "Privacy-Jenga",
     full_name: "comwanga/Privacy-Jenga",

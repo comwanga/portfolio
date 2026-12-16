@@ -6,19 +6,20 @@ import { siteConfig } from "@/data/site-config";
 import {
   Mail,
   Github,
+  Linkedin,
   Twitter,
   ArrowUpRight,
   MapPin,
-  Building,
+  Code2,
   KeyRound,
   Radio,
   Send,
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact | Collins Mwanga",
+  title: "Contact",
   description:
-    "Direct communication channels and technical profiles for Collins Mwanga.",
+    "Contact Collins Mwanga, Rust & Bitcoin Protocol Engineer in Nairobi, Kenya.",
 };
 
 export default function ContactPage() {
@@ -35,14 +36,14 @@ export default function ContactPage() {
             Get in Touch
           </h1>
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
-            Whether you want to discuss Bitcoin/Lightning operational infrastructure, open-source collaboration, public-sector systems, or East African Bitcoin education, feel free to reach out.
+            I am happy to discuss Rust and Bitcoin engineering, Cashu infrastructure, code review, open-source collaboration or Kiswahili Bitcoin education.
           </p>
         </div>
       </Container>
 
       {/* Contact Cards */}
       <Container size="lg">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Email Direct */}
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 space-y-4 shadow-sm flex flex-col justify-between">
             <div className="space-y-2">
@@ -93,6 +94,32 @@ export default function ContactPage() {
             </div>
           </div>
 
+          {/* LinkedIn */}
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 space-y-4 shadow-sm flex flex-col justify-between">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center border border-zinc-200 dark:border-zinc-700">
+                <Linkedin className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                LinkedIn
+              </h3>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                Professional background and work history.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
+              <a
+                href={siteConfig.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-mono font-semibold text-zinc-800 dark:text-zinc-200 hover:underline flex items-center justify-between"
+              >
+                <span>Collins Mwanga</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
           {/* Twitter / X */}
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 space-y-4 shadow-sm flex flex-col justify-between">
             <div className="space-y-2">
@@ -129,7 +156,7 @@ export default function ContactPage() {
               Base of Operations
             </div>
             <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-              Bitsacco Community & Nairobi Node
+              Nairobi, Kenya
             </h3>
           </div>
 
@@ -143,10 +170,10 @@ export default function ContactPage() {
             </div>
 
             <div className="p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] flex items-start gap-3">
-              <Building className="w-4 h-4 text-amber-500 mt-0.5" />
+              <Code2 className="w-4 h-4 text-amber-500 mt-0.5" />
               <div>
-                <div className="font-semibold text-zinc-900 dark:text-zinc-100">Organization</div>
-                <div className="text-zinc-500">{siteConfig.company} — Grassroots Bitcoin Hub</div>
+                <div className="font-semibold text-zinc-900 dark:text-zinc-100">Open-source focus</div>
+                <div className="text-zinc-500">Cashu CDK and BTCNutServer</div>
               </div>
             </div>
           </div>

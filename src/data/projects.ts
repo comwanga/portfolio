@@ -22,7 +22,7 @@ export interface Project {
   name: string;
   tagline: string;
   summary: string;
-  category: "Bitcoin Infrastructure" | "Operational Systems" | "Protocol Laboratory" | "Decentralized Systems" | "Bitcoin Education";
+  category: "Bitcoin Infrastructure" | "Operational Systems" | "Protocol Laboratory" | "Bitcoin Education";
   status: "Active Production" | "Active Research & Development" | "Production-Ready Open Source" | "Completed Lab";
   featured: boolean;
   order: number;
@@ -144,6 +144,55 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "bitsacco-jifunze",
+    name: "Bitsacco Jifunze",
+    tagline: "Kiswahili-first Bitcoin and community finance learning platform",
+    summary:
+      "A bilingual platform that teaches community finance, Bitcoin and Lightning in Kiswahili and English, from a first savings lesson to running Lightning nodes in a local regtest lab.",
+    category: "Bitcoin Education",
+    status: "Active Production",
+    featured: true,
+    order: 2,
+    repo: "https://github.com/comwanga/bitsacco-jifunze",
+    demoUrl: "https://bitsaccojifunze.xyz/sw/",
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "MDX",
+      "Python",
+      "Docker",
+      "Bitcoin Core (regtest)",
+      "LND",
+      "Core Lightning",
+      "Playwright",
+    ],
+    highlights: [
+      "49 lessons, each in Kiswahili and English, across community finance, Bitcoin and Lightning paths",
+      "Regtest Lightning lab with Bitcoin Core, LND and Core Lightning nodes, run from the lesson page",
+      "No account needed: progress stays on the learner's device and opened lessons work offline",
+      "CI checks content, links, page size, accessibility and offline behaviour",
+    ],
+    problemStatement:
+      "Most technical Bitcoin material is in English and starts from the protocol. Many Kiswahili speakers already save through chamas and SACCOs, so the useful first questions are about money, trust and safety.",
+    solutionApproach:
+      "The main path starts with savings groups, wallets and scams, then moves into custody and cooperative finance. Two optional paths take builders into Bitcoin transactions, keys, Lightning and open-source contribution.",
+    engineeringPrinciples: [
+      "Static first: public lessons need no backend and no sign-up.",
+      "Both languages together: every lesson exists in Kiswahili and English.",
+      "Practice without risk: the lab runs on regtest and never touches real bitcoin.",
+    ],
+    securityAndSafety: [
+      "The lab bridge listens only on the learner's own computer.",
+      "It accepts requests only from listed origins and needs a pairing code.",
+      "Learner code runs as an unprivileged user with time and output limits.",
+    ],
+    links: [
+      { label: "GitHub Repository", url: "https://github.com/comwanga/bitsacco-jifunze", type: "github" },
+      { label: "Live Site", url: "https://bitsaccojifunze.xyz/sw/", type: "demo" },
+      { label: "Lightning Lab Guide", url: "https://github.com/comwanga/bitsacco-jifunze/blob/main/lab/README.md", type: "docs" },
+    ],
+  },
+  {
     slug: "mazingiraops",
     name: "MazingiraOps",
     tagline: "Multi-ward environment operations platform",
@@ -152,7 +201,7 @@ export const projects: Project[] = [
     category: "Operational Systems",
     status: "Active Production",
     featured: true,
-    order: 2,
+    order: 3,
     repo: "https://github.com/comwanga/mazingiraops",
     technologies: [
       "TypeScript",
@@ -236,7 +285,7 @@ export const projects: Project[] = [
     category: "Protocol Laboratory",
     status: "Completed Lab",
     featured: true,
-    order: 3,
+    order: 4,
     repo: "https://github.com/comwanga/BitScope",
     demoUrl: "https://comwanga.github.io/BitScope/",
     technologies: [
@@ -277,7 +326,7 @@ export const projects: Project[] = [
         step: "02",
         title: "Raw Transaction Construction",
         description: "Builds inputs, outputs, locktimes, and witness data using exact Bitcoin wire format serialization and descriptor templates.",
-        technicalDetails: ["BIP-174 PSBT", "Miniscript / Descriptors", "Taproot leaf trees"],
+        technicalDetails: ["BIP-174 PSBT", "Output descriptors", "Taproot leaf trees"],
       },
       {
         step: "03",
@@ -307,45 +356,6 @@ export const projects: Project[] = [
       { label: "GitHub Repository", url: "https://github.com/comwanga/BitScope", type: "github" },
       { label: "Static Documentation Site", url: "https://comwanga.github.io/BitScope/", type: "demo" },
       { label: "Architecture Guide", url: "https://github.com/comwanga/BitScope/blob/main/docs/architecture.md", type: "docs" },
-    ],
-  },
-  {
-    slug: "sentinelmesh",
-    name: "SentinelMesh",
-    tagline: "Decentralized community crisis coordination & private location mesh",
-    summary:
-      "A decentralized emergency communication and coordination PWA built with Nostr (NIP-17 encrypted messaging, NIP-29 public channels, NIP-98 authentication), Rust Axum gateway, Redis Streams, and MapLibre cartography.",
-    category: "Decentralized Systems",
-    status: "Active Research & Development",
-    featured: false,
-    order: 4,
-    repo: "https://github.com/comwanga/sentinelmesh",
-    technologies: [
-      "Rust (Axum)",
-      "TypeScript (React + Vite)",
-      "Nostr Protocol (NIP-17, NIP-29, NIP-98)",
-      "PostgreSQL",
-      "Redis Streams",
-      "MapLibre GL",
-      "Docker Compose",
-    ],
-    highlights: [
-      "NIP-17 end-to-end encrypted direct messaging and family circle coordination",
-      "Signed NIP-29 public community channels with cryptographic identity verification",
-      "Epoch-based location sharing with instant consent revocation",
-      "Rust Axum API gateway with Redis Streams worker synthesis",
-    ],
-    problemStatement:
-      "Centralized crisis communication tools are vulnerable to infrastructure shutdowns, lack cryptographic privacy guarantees, and leak precise geolocation metadata during sensitive community operations.",
-    solutionApproach:
-      "Combines decentralized Nostr relay architecture with coarsened geographic reporting, client-side encryption, and ephemeral location epochs to enable resilient, privacy-preserving community response.",
-    engineeringPrinciples: [
-      "Client-Side Cryptography: Direct messages and sensitive channel payloads are encrypted before leaving the browser.",
-      "Location Coarsening: Coordinates are blurred to prevent pinpoint surveillance while retaining operational utility.",
-      "Decentralized Relays: Messages propagate across independent Nostr relays with no single point of failure.",
-    ],
-    links: [
-      { label: "GitHub Repository", url: "https://github.com/comwanga/sentinelmesh", type: "github" },
     ],
   },
   {

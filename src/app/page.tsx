@@ -6,9 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ContributionCard } from "@/components/github/contribution-card";
 import { projects } from "@/data/projects";
-import { openSourceContributions } from "@/data/open-source";
+import { contributionsVerifiedOn, featuredContributions } from "@/data/open-source";
 import { skillCategories } from "@/data/skills";
 import { siteConfig } from "@/data/site-config";
+import { formatDate } from "@/lib/utils";
 import {
   ArrowRight,
   Github,
@@ -26,8 +27,7 @@ import {
 } from "lucide-react";
 
 export default function HomePage() {
-  const flagshipProjects = projects.filter((p) => p.featured);
-  const featuredContributions = openSourceContributions.slice(0, 4);
+  const selectedProjects = projects.filter((p) => p.featured);
 
   return (
     <div className="space-y-20 sm:space-y-28 py-10 sm:py-16">
@@ -38,30 +38,30 @@ export default function HomePage() {
             {/* Status chip */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 backdrop-blur-sm text-xs font-mono text-zinc-600 dark:text-zinc-400 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{siteConfig.companyRole} at {siteConfig.company}</span>
+              <span>{siteConfig.name}</span>
               <span className="text-zinc-300 dark:text-zinc-700">•</span>
               <span>{siteConfig.location}</span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.15]">
-              {siteConfig.headline}
+              {siteConfig.role}
             </h1>
 
             {/* Supporting Text */}
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
-              Specialized in deterministic Bitcoin/Lightning operational intelligence, reproducible protocol laboratories, production open-source collaboration in BTCPay Server, and technical Swahili Bitcoin education.
+              {siteConfig.subheadline}
             </p>
 
             {/* CTAs */}
             <div className="flex items-center flex-wrap gap-3 pt-2">
-              <Button variant="bitcoin" size="md" href="#selected-work">
-                <span>View Projects</span>
+              <Button variant="bitcoin" size="md" href="/open-source">
+                <span>Open Source Contributions</span>
                 <ArrowRight className="w-4 h-4" />
               </Button>
-              <Button variant="outline" size="md" href="/open-source">
+              <Button variant="outline" size="md" href={siteConfig.links.github} external>
                 <Github className="w-4 h-4" />
-                <span>Open Source Contributions</span>
+                <span>GitHub</span>
               </Button>
               <Button variant="ghost" size="md" href="/contact">
                 <Mail className="w-4 h-4" />
@@ -74,27 +74,77 @@ export default function HomePage() {
               <span className="text-zinc-400 dark:text-zinc-500 uppercase tracking-wider text-[10px]">
                 Stack:
               </span>
-              <span>Rust (Systems/Axum)</span>
-              <span>TypeScript (Next.js)</span>
-              <span>Bitcoin Core & LND</span>
-              <span>PostgreSQL & SQLite</span>
-              <span>C# / ASP.NET</span>
+              <span>Rust</span>
+              <span>Cashu</span>
+              <span>Bitcoin & Lightning</span>
+              <span>PostgreSQL</span>
+              <span>Docker & Linux</span>
+            </div>
+            <div className="flex items-center flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              <span className="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider text-[10px]">
+                <span className="relative flex w-2 h-2" aria-hidden="true">
+                  <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-500 opacity-75 animate-ping motion-reduce:animate-none" />
+                  <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-500" />
+                </span>
+                Now:
+              </span>
+              <a
+                href={siteConfig.links.bossChallenge}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber-500 transition-colors"
+              >
+                Preparing for the 2027 BOSS Challenge by Chaincode Labs
+              </a>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Flagship Selected Work */}
+      {/* Open Source Contributions Spotlight */}
+      <section>
+        <Container size="lg">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                <Github className="w-4 h-4" />
+                <span>Open Source Engineering</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                Cashu & Bitcoin Contributions
+              </h2>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                Selected pull requests and reviews. Statuses checked on {formatDate(contributionsVerifiedOn)}.
+              </p>
+            </div>
+            <Link
+              href="/open-source"
+              className="text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-amber-500 inline-flex items-center gap-1 transition-colors"
+            >
+              <span>View all contributions</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {featuredContributions.map((item) => (
+              <ContributionCard key={item.id} item={item} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Independent Projects */}
       <section id="selected-work" className="scroll-mt-24">
         <Container size="lg">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                 <Layers className="w-4 h-4" />
-                <span>Selected Work</span>
+                <span>Independent Projects</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                Flagship Systems & Laboratories
+                Selected Independent Projects
               </h2>
             </div>
             <Link
@@ -107,38 +157,8 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-8">
-            {flagshipProjects.map((project) => (
+            {selectedProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} featured />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Open Source Contributions Spotlight */}
-      <section>
-        <Container size="lg">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                <Github className="w-4 h-4" />
-                <span>Open Source Collaboration</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                BTCPay Server & Ecosystem
-              </h2>
-            </div>
-            <Link
-              href="/open-source"
-              className="text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-amber-500 inline-flex items-center gap-1 transition-colors"
-            >
-              <span>Explore full contribution timeline</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {featuredContributions.map((item) => (
-              <ContributionCard key={item.id} item={item} />
             ))}
           </div>
         </Container>
@@ -158,38 +178,38 @@ export default function HomePage() {
                 Making Bitcoin Knowledge Accessible in Kiswahili
               </h2>
               <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                East Africa is home to over 200 million Swahili speakers and vibrant grassroots adoption. Technical Bitcoin documentation, however, has remained almost entirely in English. I lead community initiatives to translate definitive protocol literature and merchant interfaces into Kiswahili.
+                East Africa is home to over 200 million Swahili speakers and vibrant grassroots adoption. Technical Bitcoin documentation, however, has remained almost entirely in English. I translate Bitcoin literature and merchant software into Kiswahili.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div className="p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215]">
-                <div className="text-xs font-mono text-amber-500 mb-1">PROPOSAL #1221</div>
+                <div className="text-xs font-mono text-amber-500 mb-1">FULL DRAFT</div>
                 <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   Mastering Bitcoin
                 </h4>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-                  Swahili translation coordination for the 3rd edition.
+                  Kiswahili draft of the 3rd edition, awaiting quality review.
                 </p>
               </div>
 
               <div className="p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215]">
-                <div className="text-xs font-mono text-emerald-500 mb-1">100% COVERAGE</div>
+                <div className="text-xs font-mono text-emerald-500 mb-1">MERGED</div>
                 <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   BTCPay Server
                 </h4>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-                  Complete Swahili POS and checkout language pack.
+                  Kiswahili language pack and follow-up corrections.
                 </p>
               </div>
 
               <div className="p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215]">
-                <div className="text-xs font-mono text-purple-500 mb-1">COMMUNITY</div>
+                <div className="text-xs font-mono text-purple-500 mb-1">LEARNING PLATFORM</div>
                 <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  Grassroots Cohorts
+                  Bitsacco Jifunze
                 </h4>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-                  Hands-on node & wallet workshops in Kibra, Nairobi.
+                  Bilingual Bitcoin lessons in English and Kiswahili.
                 </p>
               </div>
             </div>
@@ -216,7 +236,7 @@ export default function HomePage() {
               Domain Competencies & Core Tooling
             </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Practical competencies grounded in implemented code and operational deployments.
+              Based on public contributions, reviews and independent projects.
             </p>
           </div>
 
@@ -259,10 +279,10 @@ export default function HomePage() {
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#121215] p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                Interested in collaboration or infrastructure discussion?
+                Interested in working together?
               </h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Open to discussions around Bitcoin/Lightning systems, open-source development, operational software, or East African developer education.
+                Open to discussions about Rust, Cashu, Bitcoin infrastructure, code review and open-source work.
               </p>
             </div>
             <div className="flex items-center gap-3 flex-wrap">

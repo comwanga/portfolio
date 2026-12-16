@@ -28,7 +28,7 @@ export function Navbar() {
             </span>
             <span>{siteConfig.handle}</span>
             <span className="hidden sm:inline-block text-xs font-normal text-zinc-500 dark:text-zinc-400">
-              / bitcoin & systems
+              / rust & bitcoin
             </span>
           </Link>
 

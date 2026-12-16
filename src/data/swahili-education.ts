@@ -10,21 +10,29 @@ export interface EducationalInitiative {
   organization: string;
   description: string;
   impact: string;
-  status: "Ongoing" | "Completed" | "Active Proposal";
+  status: "Ongoing" | "Completed";
   links: { label: string; url: string }[];
 }
 
 export const educationalInitiatives: EducationalInitiative[] = [
   {
     title: "Mastering Bitcoin (3rd Edition) Swahili Translation",
-    role: "Lead Translator & Initiative Coordinator",
-    organization: "Bitsacco / Open Source",
+    role: "Translator",
+    organization: "Open Source",
     description:
-      "A community-driven technical translation initiative aimed at translating Andreas M. Antonopoulos & David A. Harding's definitive technical book 'Mastering Bitcoin (3rd Edition)' into Kiswahili for East African developers and students.",
+      "A full Kiswahili draft of 'Mastering Bitcoin (3rd Edition)' by Andreas M. Antonopoulos and David A. Harding, awaiting quality review. Chapters 1 to 8 have been proposed to the upstream repository.",
     impact:
-      "Bridges the technical knowledge gap for 200+ million Swahili speakers across Kenya, Tanzania, Uganda, Rwanda, and DRC, moving beyond surface-level introductory guides to rigorous protocol mechanics.",
-    status: "Active Proposal",
+      "Gives Kiswahili-speaking developers and students a technical Bitcoin text in their own language.",
+    status: "Ongoing",
     links: [
+      {
+        label: "Translation Repository",
+        url: "https://github.com/comwanga/bitcoinbook-swahili",
+      },
+      {
+        label: "Upstream PR #1217 (open)",
+        url: "https://github.com/bitcoinbook/bitcoinbook/pull/1217",
+      },
       {
         label: "Mastering Bitcoin Proposal (Issue #1221)",
         url: "https://github.com/bitcoinbook/bitcoinbook/issues/1221",
@@ -32,38 +40,42 @@ export const educationalInitiatives: EducationalInitiative[] = [
     ],
   },
   {
-    title: "BTCPay Server Complete Swahili UI Localization",
-    role: "Maintainer / Contributor",
+    title: "BTCPay Server Kiswahili Localization",
+    role: "Contributor",
     organization: "BTCPay Server Ecosystem",
     description:
-      "Implemented and reviewed 100% of the Swahili language pack for BTCPay Server's Point of Sale, invoice checkout, accounting, and store management user interfaces.",
+      "Contributed the Kiswahili language pack for BTCPay Server, then filled gaps in Point of Sale and refund screens and corrected financial terms.",
     impact:
-      "Empowers grassroots merchants and local cooperatives in East Africa to accept self-hosted Bitcoin payments without relying on English-only interfaces.",
+      "Lets merchants run self-hosted Bitcoin payments with a Kiswahili interface.",
     status: "Completed",
     links: [
       {
-        label: "BTCPay Translator PR #91",
-        url: "https://github.com/btcpayserver/btcpayserver-translator/pull/91",
+        label: "Language Pack PR #76",
+        url: "https://github.com/btcpayserver/btcpayserver-translator/pull/76",
       },
       {
-        label: "Localization Proposal #7389",
-        url: "https://github.com/btcpayserver/btcpayserver/issues/7389",
+        label: "Terminology Corrections PR #97",
+        url: "https://github.com/btcpayserver/btcpayserver-translator/pull/97",
       },
     ],
   },
   {
-    title: "Grassroots Bitcoin Technical Education in Kibra & Nairobi",
-    role: "Bitcoin Educator & Developer",
-    organization: "Bitsacco",
+    title: "Bitsacco Jifunze",
+    role: "Developer",
+    organization: "Learning Platform",
     description:
-      "Delivering hands-on workshops on Bitcoin protocol foundations, sovereign node verification, hardware wallet opsec, Lightning Network channel management, and UTXO privacy in local community spaces.",
+      "A bilingual platform for learning about Bitcoin and building with it, available in English and Kiswahili.",
     impact:
-      "Directly educated grassroots community members, youth builders, and small merchant operators on sovereign financial tools and Bitcoin systems.",
+      "Connects Bitcoin lessons with practical development and open-source contribution.",
     status: "Ongoing",
     links: [
       {
-        label: "Bitsacco Community",
-        url: "https://github.com/comwanga",
+        label: "Visit Bitsacco Jifunze",
+        url: "https://bitsaccojifunze.xyz/sw/",
+      },
+      {
+        label: "Source Repository",
+        url: "https://github.com/comwanga/bitsacco-jifunze",
       },
     ],
   },

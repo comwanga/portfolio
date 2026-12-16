@@ -18,15 +18,16 @@ portfolio/
 ├── src/
 │   ├── app/                       # Next.js App Router routes
 │   │   ├── layout.tsx             # Root layout with metadata & theme provider
-│   │   ├── page.tsx               # Homepage (Hero, Selected Work, Skills)
+│   │   ├── page.tsx               # Homepage (Hero, Contributions, Projects, Skills)
 │   │   ├── projects/              # Projects catalog and deep dives
 │   │   │   ├── page.tsx           # All projects index
-│   │   │   ├── rieko/page.tsx     # Rieko flagship deep dive
+│   │   │   ├── rieko/page.tsx     # Rieko deep dive
 │   │   │   ├── mazingiraops/page.tsx # MazingiraOps operational deep dive
+│   │   │   ├── bitsacco-jifunze/page.tsx # Bitsacco Jifunze learning platform
 │   │   │   └── bitscope/page.tsx  # BitScope protocol lab deep dive
-│   │   ├── open-source/page.tsx   # BTCPay Server contribution roadmap & PRs
+│   │   ├── open-source/page.tsx   # Cashu and Bitcoin contributions by project
 │   │   ├── bitcoin-swahili/page.tsx # Swahili Bitcoin translation & education
-│   │   ├── about/page.tsx         # Engineering narrative & current focus
+│   │   ├── about/page.tsx         # Background & current focus
 │   │   ├── contact/page.tsx       # Verified direct contact channels
 │   │   ├── robots.ts              # Search engine crawler policies
 │   │   ├── sitemap.ts             # Dynamic XML sitemap generator
