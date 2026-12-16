@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArchitectureFlow } from "@/components/projects/architecture-flow";
 import { ProjectJsonLd } from "@/components/seo/json-ld";
 import { projects } from "@/data/projects";
+import { siteConfig } from "@/data/site-config";
 import {
   ShieldAlert,
   Cpu,
@@ -38,7 +39,7 @@ export default function RiekoPage() {
       <ProjectJsonLd
         name="Rieko"
         description={project.summary}
-        url="https://comwanga.github.io/projects/rieko"
+        url={`${siteConfig.url}/projects/rieko/`}
         codeRepository={project.repo}
       />
 
@@ -53,7 +54,7 @@ export default function RiekoPage() {
               ← All Projects
             </Link>
             <span className="text-zinc-300 dark:text-zinc-700">/</span>
-            <Badge variant="bitcoin">Flagship Technical Project</Badge>
+            <Badge variant="bitcoin">Independent Project</Badge>
           </div>
 
           <div className="space-y-2">

@@ -23,7 +23,7 @@ import {
 export const metadata: Metadata = {
   title: "Making Bitcoin Knowledge Accessible in Kiswahili",
   description:
-    "Technical Bitcoin translations and grassroots education initiatives in East Africa, including Mastering Bitcoin 3rd edition and BTCPay Server localization.",
+    "Kiswahili Bitcoin translation and education work, including Mastering Bitcoin, BTCPay Server and Bitsacco Jifunze.",
 };
 
 export default function BitcoinSwahiliPage() {
@@ -40,7 +40,7 @@ export default function BitcoinSwahiliPage() {
             Making Bitcoin Knowledge Accessible in Kiswahili
           </h1>
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Reducing the technical language barrier for over 200 million Swahili speakers across East Africa through formal protocol literature translation, self-hosted merchant UI localization, and grassroots community education.
+            Reducing the technical language barrier for over 200 million Swahili speakers across East Africa through translated technical literature, merchant software and bilingual learning material.
           </p>
         </div>
       </Container>
@@ -189,7 +189,7 @@ export default function BitcoinSwahiliPage() {
             <span>Licensing & Attribution Notices</span>
           </div>
           <p className="leading-relaxed">
-            <em>Mastering Bitcoin (3rd Edition)</em> is authored by Andreas M. Antonopoulos and David A. Harding and published under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0) license. All community translation proposals and coordination respect upstream licensing requirements and upstream author permissions.
+            <em>Mastering Bitcoin (3rd Edition)</em> is authored by Andreas M. Antonopoulos and David A. Harding and licensed under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) license in the upstream LICENSE file. The Kiswahili translation is an adaptation released under the same license.
           </p>
           <p className="leading-relaxed">
             BTCPay Server translations are contributed under the MIT license in accordance with upstream BTCPay Server open-source guidelines.

@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/data/site-config";
-import { Github, Twitter, Mail, ArrowUpRight, Cpu } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail, ArrowUpRight, Cpu } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -24,7 +24,7 @@ export function Footer() {
               {siteConfig.headline}
             </p>
             <p className="text-xs font-mono text-zinc-500 dark:text-zinc-500">
-              {siteConfig.companyRole} at {siteConfig.company} • {siteConfig.location}
+              {siteConfig.role} • {siteConfig.location}
             </p>
           </div>
 
@@ -36,10 +36,26 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
+                  href="/open-source"
+                  className="text-zinc-600 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
+                >
+                  Open Source Contributions
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/projects/rieko"
                   className="text-zinc-600 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
                 >
-                  Rieko (Flagship Engine)
+                  Rieko
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/projects/bitsacco-jifunze"
+                  className="text-zinc-600 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
+                >
+                  Bitsacco Jifunze
                 </Link>
               </li>
               <li>
@@ -56,14 +72,6 @@ export function Footer() {
                   className="text-zinc-600 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
                 >
                   BitScope Lab
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/open-source"
-                  className="text-zinc-600 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
-                >
-                  BTCPay Contributions
                 </Link>
               </li>
               <li>
@@ -97,6 +105,18 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={siteConfig.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                >
+                  <Linkedin className="w-3.5 h-3.5" />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3 h-3 text-zinc-400" />
+                </a>
+              </li>
+              <li>
+                <a
                   href={siteConfig.links.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -113,7 +133,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>{siteConfig.email}</span>
+                  <span className="min-w-0 break-all">{siteConfig.email}</span>
                 </a>
               </li>
             </ul>
@@ -123,7 +143,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-500 font-mono">
           <div>
-            © {currentYear} {siteConfig.name}. Built with TypeScript & Next.js.
+            © {currentYear} {siteConfig.name}
           </div>
           <div className="flex items-center gap-4">
             <span>&quot;{siteConfig.bioQuote}&quot;</span>

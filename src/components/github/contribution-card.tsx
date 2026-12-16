@@ -1,7 +1,7 @@
 import React from "react";
 import { ContributionItem } from "@/data/open-source";
 import { Badge } from "@/components/ui/badge";
-import { GitPullRequest, GitMerge, AlertCircle, FileText, Globe, ArrowUpRight } from "lucide-react";
+import { GitPullRequest, GitPullRequestClosed, GitMerge, SearchCheck, ArrowUpRight } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 
 interface ContributionCardProps {
@@ -12,17 +12,17 @@ export function ContributionCard({ item }: ContributionCardProps) {
   const getTypeIcon = () => {
     switch (item.type) {
       case "Pull Request":
-        return item.status === "Merged" ? (
-          <GitMerge className="w-4 h-4 text-purple-500" />
-        ) : (
+        if (item.status === "Merged") {
+          return <GitMerge className="w-4 h-4 text-purple-500" />;
+        }
+        return item.status === "Open" ? (
           <GitPullRequest className="w-4 h-4 text-emerald-500" />
+        ) : (
+          <GitPullRequestClosed className="w-4 h-4 text-zinc-500" />
         );
-      case "Issue":
-        return <AlertCircle className="w-4 h-4 text-amber-500" />;
-      case "Proposal":
-        return <FileText className="w-4 h-4 text-blue-500" />;
-      case "Translation Pack":
-        return <Globe className="w-4 h-4 text-teal-500" />;
+      case "Code Review":
+      case "Issue Investigation":
+        return <SearchCheck className="w-4 h-4 text-amber-500" />;
       default:
         return <GitPullRequest className="w-4 h-4 text-zinc-500" />;
     }
@@ -34,11 +34,17 @@ export function ContributionCard({ item }: ContributionCardProps) {
         return <Badge variant="success">Merged</Badge>;
       case "Open":
         return <Badge variant="bitcoin">Open</Badge>;
-      case "In Review":
-        return <Badge variant="warning">In Review</Badge>;
       default:
         return <Badge variant="outline">{item.status}</Badge>;
     }
+  };
+
+  // Unmerged work has no effect upstream yet, so it is never labelled "Impact".
+  const getImpactLabel = () => {
+    if (item.type !== "Pull Request" || item.status === "Closed, not merged") {
+      return "Outcome";
+    }
+    return item.status === "Merged" ? "Impact" : "Intended impact";
   };
 
   return (
@@ -55,7 +61,10 @@ export function ContributionCard({ item }: ContributionCardProps) {
             {item.repo}#{item.number}
           </a>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center flex-wrap gap-2">
+          {item.type !== "Pull Request" && (
+            <Badge variant="outline">{item.type}</Badge>
+          )}
           <span className="text-xs font-mono text-zinc-400">{formatDate(item.date)}</span>
           {getStatusBadge()}
         </div>
@@ -80,13 +89,13 @@ export function ContributionCard({ item }: ContributionCardProps) {
 
       <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between flex-wrap gap-2">
         <div className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-          Impact: <span className="text-zinc-600 dark:text-zinc-400 font-normal">{item.impact}</span>
+          {getImpactLabel()}: <span className="text-zinc-600 dark:text-zinc-400 font-normal">{item.impact}</span>
         </div>
         <div className="flex flex-wrap gap-1">
           {item.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-850 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-800"
+              className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-800"
             >
               {tag}
             </span>

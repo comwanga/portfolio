@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArchitectureFlow } from "@/components/projects/architecture-flow";
 import { ProjectJsonLd } from "@/components/seo/json-ld";
 import { projects } from "@/data/projects";
+import { siteConfig } from "@/data/site-config";
 import {
   FileSpreadsheet,
   QrCode,
@@ -38,7 +39,7 @@ export default function MazingiraOpsPage() {
       <ProjectJsonLd
         name="MazingiraOps"
         description={project.summary}
-        url="https://comwanga.github.io/projects/mazingiraops"
+        url={`${siteConfig.url}/projects/mazingiraops/`}
         codeRepository={project.repo}
       />
 

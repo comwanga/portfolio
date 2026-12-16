@@ -19,8 +19,6 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
         return "warning";
       case "Operational Systems":
         return "default";
-      case "Decentralized Systems":
-        return "outline";
       case "Bitcoin Education":
         return "success";
       default:
@@ -46,7 +44,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
         <div>
           <h3 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
             <Link
-              href={`/projects/${project.slug}`}
+              href={project.featured ? `/projects/${project.slug}` : project.repo}
               className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
             >
               {project.name}
@@ -97,15 +95,17 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
 
       {/* Footer Actions */}
       <div className="pt-6 mt-6 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between flex-wrap gap-3">
-        <Button
-          variant="primary"
-          size="sm"
-          href={`/projects/${project.slug}`}
-          className="group"
-        >
-          <span>Deep Dive</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-        </Button>
+        {project.featured && (
+          <Button
+            variant="primary"
+            size="sm"
+            href={`/projects/${project.slug}`}
+            className="group"
+          >
+            <span>Deep Dive</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+          </Button>
+        )}
 
         <div className="flex items-center gap-2">
           {project.demoUrl && (

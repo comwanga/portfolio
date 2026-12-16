@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArchitectureFlow } from "@/components/projects/architecture-flow";
 import { ProjectJsonLd } from "@/components/seo/json-ld";
 import { projects } from "@/data/projects";
+import { siteConfig } from "@/data/site-config";
 import {
   Binary,
   Cpu,
@@ -39,7 +40,7 @@ export default function BitScopePage() {
       <ProjectJsonLd
         name="BitScope"
         description={project.summary}
-        url="https://comwanga.github.io/projects/bitscope"
+        url={`${siteConfig.url}/projects/bitscope/`}
         codeRepository={project.repo}
       />
 
@@ -199,7 +200,7 @@ export default function BitScopePage() {
 
             <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 space-y-2">
               <h4 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                Output Descriptors & Miniscript
+                Output Descriptors
               </h4>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 Structured script expressions for P2WPKH, P2WSH, and complex spending policies validated via Bitcoin Core RPC.

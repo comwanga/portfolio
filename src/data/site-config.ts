@@ -5,47 +5,47 @@ export interface NavItem {
 }
 
 export interface SiteConfig {
+  /** Public address used for canonical links, sitemap and structured data. */
+  url: string;
   name: string;
   role: string;
   handle: string;
   email: string;
   location: string;
-  company: string;
-  companyRole: string;
   bioQuote: string;
   headline: string;
   subheadline: string;
   links: {
     github: string;
+    linkedin: string;
     twitter: string;
     email: string;
     nostr?: string;
+    bossChallenge: string;
   };
   navigation: NavItem[];
 }
 
 export const siteConfig: SiteConfig = {
+  url: "https://colmwanga.vercel.app",
   name: "Collins Mwanga",
-  role: "Bitcoin & Open-Source Developer",
+  role: "Rust & Bitcoin Protocol Engineer",
   handle: "comwanga",
   email: "mwanga02717@gmail.com",
   location: "Nairobi, Kenya",
-  company: "Bitsacco",
-  companyRole: "Bitcoin Educator & Community Developer",
   bioQuote: "Experiment. Fail. Learn. Repeat. Rust it. Type it.",
-  headline: "Bitcoin & Open-Source Developer building operational systems, protocol tools and accessible Bitcoin infrastructure.",
-  subheadline: "Focused on deterministic Bitcoin/Lightning operational intelligence, reproducible protocol laboratories, production open-source contributions, and localized Bitcoin technical education.",
+  headline: "Specializing in Cashu ecash infrastructure, financial-state integrity, wallet correctness and open-source Bitcoin engineering.",
+  subheadline: "I contribute to Cashu and Bitcoin infrastructure, focusing on financial-state integrity, wallet correctness, transaction recovery and reliable payment integrations.",
   links: {
     github: "https://github.com/comwanga",
+    linkedin: "https://www.linkedin.com/in/collins-mwanga-179200a9/",
     twitter: "https://x.com/colmwanga",
     email: "mailto:mwanga02717@gmail.com",
+    bossChallenge: "https://bosschallenge.xyz/",
   },
   navigation: [
-    { name: "Selected Work", href: "/projects" },
-    { name: "Rieko", href: "/projects/rieko", badge: "Flagship" },
-    { name: "MazingiraOps", href: "/projects/mazingiraops" },
-    { name: "BitScope", href: "/projects/bitscope" },
     { name: "Open Source", href: "/open-source" },
+    { name: "Projects", href: "/projects" },
     { name: "Bitcoin Swahili", href: "/bitcoin-swahili" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
